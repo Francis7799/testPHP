@@ -20,7 +20,9 @@ public class App {
     // Vulnerable endpoint for SQL Injection
     @GetMapping("/user")
     public String getUser(@RequestParam String id) {
-        String query = "SELECT * FROM users WHERE id = " + id; // SQL Injection vulnerability
+String query = "SELECT * FROM users WHERE id = ?"; // Use parameterized query
+       PreparedStatement stmt = connectToDatabase().prepareStatement(query);
+       stmt.setString(1, id);
         // Execute query...
 
         return "User data";
