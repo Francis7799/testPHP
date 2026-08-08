@@ -44,7 +44,7 @@ String query = "SELECT * FROM users WHERE id = ?"; // Use parameterized query
             return "Error executing command.";
         }
     }
-
+// Use parameterized execution or strict argument whitelist
     // Database connection method
     public Connection connectToDatabase() {
         try {
